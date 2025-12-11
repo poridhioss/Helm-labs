@@ -1,0 +1,77 @@
+# Number of pod replicas
+replicaCount: 2
+
+# Container image configuration
+image:
+  repository: nginx
+  pullPolicy: IfNotPresent
+  tag: "1.25.3"
+
+# Image pull secrets (if using private registry)
+imagePullSecrets: []
+
+# Override the name
+nameOverride: ""
+fullnameOverride: ""
+
+# Service account configuration
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+# Pod annotations
+podAnnotations: {}
+
+# Pod security context
+podSecurityContext: {}
+
+# Container security context
+securityContext: {}
+
+# Use NodePort so the app is exposed outside the cluster
+service:
+  type: NodePort
+  port: 80
+  targetPort: 80
+  nodePort: 30080  # Fixed external port (optional)
+
+# Ingress configuration (disabled by default)
+ingress:
+  enabled: false
+
+# Resource limits and requests
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+# Autoscaling configuration (disabled by default)
+autoscaling:
+  enabled: false
+
+httpRoute:
+  enabled: false
+
+# Node selector
+nodeSelector: {}
+
+# Tolerations
+tolerations: []
+
+# Affinity
+affinity: {}
+
+# Custom environment variables
+env:
+  environment: "development"
+  appName: "Welcome WebApp"
+  version: "1.0.0"
+
+# ConfigMap settings
+configMap:
+  enabled: true
+  htmlFile: "files/index.html" # reference to files/index.html

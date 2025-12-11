@@ -1,0 +1,15 @@
+{{- if .Values.configMap.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "welcome-webapp.fullname" . }}-html
+  labels:
+    {{- include "welcome-webapp.labels" . | nindent 4 }}
+data:
+  index.html: |
+{{ (.Files.Get .Values.configMap.htmlFile)
+      | replace "__APP_NAME__" .Values.env.appName
+      | replace "__ENVIRONMENT__" .Values.env.environment
+      | replace "__VERSION__" .Values.env.version
+      | nindent 4 }}
+{{- end }}

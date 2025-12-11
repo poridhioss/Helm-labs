@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box p {
+            font-size: 1em;
+            color: #333;
+            margin: 8px 0;
+        }
+
+        .highlight {
+            color: #764ba2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <span class="emoji">🚀</span>
+
+        <h1>Welcome to Helm Lab!</h1>
+        <p>Your application is successfully deployed using <strong>Helm</strong></p>
+
+        <div style="margin: 20px 0;">
+            <span class="badge">Kubernetes</span>
+            <span class="badge">Helm Charts</span>
+            <span class="badge">Containers</span>
+        </div>
+
+        <div class="info-box">
+            <p><strong>Application:</strong> <span class="highlight">__APP_NAME__</span></p>
+            <p><strong>Environment:</strong> <span class="highlight">__ENVIRONMENT__</span></p>
+            <p><strong>Version:</strong> <span class="highlight">__VERSION__</span></p>
+            <p><strong>Deployed with:</strong> <span class="highlight">Helm Package Manager</span></p>
+        </div>
+
+        <p style="margin-top: 30px; font-size: 0.9em; color: #888;">
+            Lab 1: Helm Fundamentals & Creating Your First Chart
+        </p>
+    </div>
+</body>
+</html>
