@@ -60,3 +60,14 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Debug helper - prints all values
+*/}}
+{{- define "welcome-webapp.debug" -}}
+DEBUG VALUES:
+  replicaCount: {{ .Values.replicaCount }}
+  environment: {{ .Values.env.environment }}
+  image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+
+{{- end }}

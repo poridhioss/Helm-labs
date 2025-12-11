@@ -1,0 +1,42 @@
+# Staging Environment Configuration
+# Mirrors production but with lower resources
+
+replicaCount: 2  # 2 replicas for high availability testing
+
+image:
+  repository: nginx
+  pullPolicy: IfNotPresent
+  tag: "1.25.3"
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 80
+  nodePort: 30082  # Staging-specific port
+
+resources:
+  limits:
+    cpu: 150m     # Mid-range resources
+    memory: 192Mi
+  requests:
+    cpu: 75m
+    memory: 96Mi
+
+env:
+  environment: "staging"
+  appName: "Welcome WebApp [STAGING]"
+  version: "1.0.0-rc"
+  debug: false    # Disable debug in staging
+
+configMap:
+  enabled: true
+  htmlFile: "files/index.html"
+
+# Staging-specific settings
+podAnnotations:
+  environment: "staging"
+  team: "qa"
+
+# Enable resource monitoring
+podLabels:
+  monitoring: "enabled"

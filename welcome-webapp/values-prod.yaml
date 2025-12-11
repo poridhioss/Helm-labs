@@ -1,0 +1,56 @@
+# Production Environment Configuration
+# Optimized for stability and performance
+
+replicaCount: 3  # 3 replicas for high availability
+
+image:
+  repository: nginx
+  pullPolicy: IfNotPresent  # Use cached images
+  tag: "1.25.3"
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 80
+  nodePort: 30080  # Production port (from base)
+
+resources:
+  limits:
+    cpu: 200m     # Higher resources for production
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+env:
+  environment: "production"
+  appName: "Welcome WebApp"
+  version: "1.0.0"
+  debug: false    # No debug in production
+
+configMap:
+  enabled: true
+  htmlFile: "files/index.html"
+
+# Production-specific settings
+podAnnotations:
+  environment: "production"
+  team: "operations"
+  backup: "enabled"
+
+podLabels:
+  monitoring: "enabled"
+  alerting: "enabled"
+
+# Production-grade health checks (override if needed)
+livenessProbe:
+  initialDelaySeconds: 15
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+readinessProbe:
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3

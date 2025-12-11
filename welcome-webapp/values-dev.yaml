@@ -1,0 +1,38 @@
+# Development Environment Configuration
+# Override base values.yaml for dev environment
+
+replicaCount: 1  # Single replica for dev
+
+image:
+  repository: nginx
+  pullPolicy: Always  # Always pull for dev (get latest)
+  tag: "1.25.3"
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 80
+  nodePort: 30081  # Different port from base
+
+resources:
+  limits:
+    cpu: 50m      # Lower resources for dev
+    memory: 64Mi
+  requests:
+    cpu: 25m
+    memory: 32Mi
+
+env:
+  environment: "development"
+  appName: "Welcome WebApp [DEV]"
+  version: "1.0.0-dev"
+  debug: true     # Enable debug mode
+
+configMap:
+  enabled: true
+  htmlFile: "files/index.html"
+
+# Development-specific settings
+podAnnotations:
+  environment: "dev"
+  team: "development"
